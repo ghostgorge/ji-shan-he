@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>寄山河</title>
+  <link rel="stylesheet" href="src/style.css" />
+  <script type="importmap">
+    { "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="tint"></div>
+  <div id="paper"></div>
+  <div id="vignette"></div>
+
+  <div id="zone-title"><span class="name"></span><span class="seal">山河</span></div>
+  <div id="hint">WASD 行走　·　Shift 奔跑　·　E 互动　·　F 召风　·　Q 哼唱　·　1–5 手势　·　P 拍照　·　Esc 手账</div>
+  <div id="flip"></div>
+
+  <!-- 主线书签：当前这一折要做什么 -->
+  <div id="quest">
+    <div class="seals"></div>
+    <div class="n"></div>
+    <div class="g"></div>
+    <div class="p"></div>
+  </div>
+
+  <!-- 角落知识卡 -->
+  <div id="lorecard">
+    <div class="img"></div>
+    <div class="body"><div class="cat"></div><div class="t"></div><div class="x"></div></div>
+  </div>
+  <!-- 风物志单页 -->
+  <div id="lorepage">
+    <div class="sheet">
+      <div class="img"></div>
+      <div class="cat"></div>
+      <div class="t"></div>
+      <div class="x"></div>
+      <div class="k">点击　合上</div>
+    </div>
+  </div>
+
+  <div id="photo">
+    <div class="frame"></div>
+    <div class="bar">←　→　换相框　·　空格　存为书签　·　P / Esc　收起相机</div>
+  </div>
+  <div id="prompt"></div>
+  <div id="toasts"></div>
+  <div id="hud"></div>
+
+  <!-- 对话：半身像 + 台词框 -->
+  <div id="dialog">
+    <div class="box">
+      <div class="portrait"><img alt="" /></div>
+      <div class="name"></div>
+      <div class="text"></div>
+      <div class="more">E / 点击　继续　　空格　退出对话</div>
+    </div>
+  </div>
+  <!-- 庙会小游戏：灯谜、脸谱 -->
+  <div id="mini">
+    <div class="sheet">
+      <div class="t"></div>
+      <div class="x"></div>
+      <div class="choices"></div>
+      <div class="res"></div>
+      <button class="close">合上（Esc）</button>
+    </div>
+  </div>
+  <div id="memory">
+    <div class="page">
+      <div class="idx"></div>
+      <img alt="" />
+      <div class="cap"></div>
+      <div class="k">E / 点击　合上这一页</div>
+    </div>
+  </div>
+
+  <div id="ending">
+    <div class="page">
+      <img alt="" src="assets/build/b2/memory/ending_lamp.jpg" />
+      <div class="line1">海平线上，一叶帆亮了。</div>
+      <div class="line2">爸，我快到家了。</div>
+      <div class="k">E / 点击　继续走向海边</div>
+    </div>
+  </div>
+
+  <!-- 终点：摊开的手账 -->
+  <div id="fin">
+    <img class="bg" alt="" src="assets/build/b2/memory/ending_book_close.jpg" />
+    <div class="spread">
+      <div class="left">
+        <div class="t">寄山河</div>
+        <div class="s">这一程，走到了海边</div>
+        <ul class="chapters"></ul>
+      </div>
+      <div class="right">
+        <div class="h">这一程的收获</div>
+        <div class="stats"></div>
+        <div class="missing"></div>
+        <div class="acts">
+          <button data-fin="next">翻开卷二</button>
+          <button data-fin="stay">留在这一页，继续走走</button>
+          <button data-fin="pages">翻回某一页，继续收集</button>
+          <button data-fin="restart">合上书，重新翻开</button>
+        </div>
+        <div class="pages"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Esc 手账 -->
+  <div id="pause">
+    <div class="book">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <i class="ribbon"></i>
+      <button class="xclose" data-act="close" title="合上手账（Esc）" aria-label="关闭">✕</button>
+      <nav>
+        <div class="brand">寄山河</div>
+        <button data-act="resume">继续旅程</button>
+        <button data-tab="journal">本卷手账</button>
+        <button data-tab="gather">拾　　遗</button>
+        <button data-tab="lore">风 物 志</button>
+        <button data-tab="pages">翻回书页</button>
+        <button data-tab="saves">存　　档</button>
+        <button data-tab="volumes">卷　　册</button>
+        <button data-tab="looks">外　　观</button>
+        <button data-tab="settings">设　　置</button>
+        <button data-tab="help">操作说明</button>
+        <button data-act="restart">重新翻开</button>
+        <div class="tip">Esc　回到书页</div>
+      </nav>
+      <section class="panel" data-panel="journal">
+        <h2>本卷手账　<small id="j-vol"></small></h2>
+        <div id="j-stats" class="stats"></div>
+        <h3 id="j-ch-h">七　折</h3>
+        <ul id="j-chapters" class="chapters"></ul>
+        <div id="j-body"></div>
+      </section>
+      <section class="panel" data-panel="gather">
+        <h2>拾　遗　<small id="g-vol"></small></h2>
+        <p class="note small">这一卷里亲手拾到、拓下、遇见的东西。点开已经得到的，可以细读。</p>
+        <div id="g-stats" class="stats"></div>
+        <div id="g-body"></div>
+      </section>
+      <section class="panel" data-panel="lore">
+        <h2>风物志　<small id="lore-count"></small></h2>
+        <p class="note small">四卷书里认识的园林、器物、习俗与节令（生灵、草木、纹样收在各卷的「拾遗」里）。点开已认识的条目，可以细读。</p>
+        <div id="lore-tabs" class="voltabs"></div>
+        <div id="lore-list"></div>
+      </section>
+      <section class="panel" data-panel="pages">
+        <h2>翻回书页</h2>
+        <p class="note small">已经走过的书页可以随时翻回去，收集落下的颜色、折页与往事。</p>
+        <div id="p-pages" class="pagelist"></div>
+      </section>
+      <section class="panel" data-panel="saves">
+        <h2>存　档　<small id="s-vol"></small></h2>
+        <p class="note small">游戏每隔几秒会自动存档；在这里还可以把这一刻存进三个存档位里，以后从任意一个接着走（每一卷的存档位分开）。</p>
+        <div id="s-slots" class="slots"></div>
+      </section>
+      <section class="panel" data-panel="volumes">
+        <h2>卷　册</h2>
+        <p class="note small" id="vol-note">第一次要按卷一到卷四的顺序读；四卷都读完后，可以从任意一卷翻开（各卷的进度分别保存）。</p>
+        <div id="p-volumes" class="volgrid"></div>
+      </section>
+      <section class="panel" data-panel="looks">
+        <h2>外　观</h2>
+        <p class="note small">斗篷的颜色藏在旅途里：立起折页、照亮影戏、放出河灯，都会得到新的染色。</p>
+        <div id="l-dyes" class="grid dyes"></div>
+      </section>
+      <section class="panel" data-panel="settings">
+        <h2>设　置</h2>
+        <div class="row"><span>天　气</span><div class="seg" data-seg="weather">
+          <button data-v="auto">随书页</button><button data-v="noon">晴午</button><button data-v="dawn">晨雾</button><button data-v="dusk">黄昏</button><button data-v="rain">细雨</button><button data-v="night">夜萤</button>
+        </div></div>
+        <div class="row"><span>景　深</span><div class="seg" data-seg="dof">
+          <button data-v="0">关</button><button data-v="1">柔和</button><button data-v="2">明显</button>
+        </div></div>
+        <div class="row"><span>阴　影</span><div class="seg" data-seg="shadow">
+          <button data-v="0">关</button><button data-v="1">柔和</button><button data-v="2">精细</button>
+        </div></div>
+        <label>主音量<input type="range" min="0" max="1" step="0.05" data-set="master" /></label>
+        <label>音　乐<input type="range" min="0" max="1" step="0.05" data-set="music" /></label>
+        <label>环境声<input type="range" min="0" max="1" step="0.05" data-set="ambience" /></label>
+        <label>音　效<input type="range" min="0" max="1" step="0.05" data-set="sfx" /></label>
+        <label>镜头跟随<input type="range" min="0.5" max="1.6" step="0.1" data-set="camSpeed" /></label>
+        <label class="check"><input type="checkbox" data-set="prompts" />显示交互提示</label>
+        <label class="check"><input type="checkbox" data-set="quest" />显示主线书签</label>
+      </section>
+      <section class="panel" data-panel="help">
+        <h2>操作说明</h2>
+        <dl>
+          <dt>WASD / 方向键</dt><dd>八向行走</dd>
+          <dt>Shift</dt><dd>按住奔跑</dd>
+          <dt>E</dt><dd>互动：采色、点染、拾声、折页、拓印、拾叶、观察生灵、和画中人说话</dd>
+          <dt>F</dt><dd>吹口哨召风：风车会转快，信会被吹回来</dd>
+          <dt>Q</dt><dd>哼一段小调</dd>
+          <dt>1 – 5</dt><dd>作揖 / 招手 / 拍手 / 指向远处 / 坐下歇一会儿（坐久了，镜头会慢慢拉远）</dd>
+          <dt>P</dt><dd>拍照：用相框把眼前的风景存成书签</dd>
+          <dt>Esc / Tab</dt><dd>打开 / 关闭这本手账</dd>
+        </dl>
+        <dl id="help-vol"></dl>
+        <p class="note">这本书是远行的女儿画给海边父亲的，淋了雨，许多地方褪了色。右上角的书签会告诉你这一折要做什么：采回颜色，帮画中人补上缺的那一笔，七折补全，海边的灯就会亮。路边平躺的书页可以折起来，立起小桥、长桥和石阶，岔路后面藏着瀑布、石滩、湖心岛、后院和观海台。</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- 开始：一本合上的书 -->
+  <div id="title">
+    <div class="cover-bg" id="cover"></div>
+    <div class="desk">
+      <div class="book3d">
+        <div class="inside">
+          <div class="lp">
+            <div class="name">寄山河</div>
+            <div class="sub">寄往海边的书</div>
+            <p class="intro">远行的女儿，把一路走过的山河画成一本立体书，寄给海边守灯的父亲。书在路上淋了雨，颜色褪了，书页粘在了一起。<br><br>你是书里那个披着赭金斗篷的小人。</p>
+            <i class="seal">山河</i>
+          </div>
+          <div class="rp">
+            <button data-start="new">翻开新的一卷</button>
+            <button data-start="continue">接着上次的旅程</button>
+            <button data-start="lore">风物志</button>
+            <div class="shelf"></div>
+            <div class="small">WASD 行走　E 互动　Esc 手账</div>
+          </div>
+        </div>
+        <div class="pages-edge"></div>
+        <div class="cover"><div class="ct">寄山河</div><div class="press">点击或按任意键　翻开</div></div>
+      </div>
+    </div>
+    <div class="loading">纸页铺展中……</div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

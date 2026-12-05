@@ -1,0 +1,59 @@
+{
+"ch2/life_summer": {
+"w": 1536,
+"h": 256,
+"scale": 1.0,
+"base": 222
+},
+"ch2/plants_summer": {
+"w": 1536,
+"h": 256,
+"scale": 1.0,
+"base": 222
+},
+"ch3/life_autumn": {
+"w": 1536,
+"h": 256,
+"scale": 1.0,
+"base": 222
+},
+"ch3/plants_autumn": {
+"w": 1536,
+"h": 256,
+"scale": 1.0,
+"base": 222
+},
+"ch4/life_winter": {
+"w": 1536,
+"h": 256,
+"scale": 1.0,
+"base": 222
+},
+"ch4/memory_ch4b": {
+"w": 2816,
+"h": 1088,
+"scale": 1.0
+},
+"ch4/new_year_goods": {
+"w": 1536,
+"h": 256,
+"scale": 1.0,
+"base": 222
+},
+"ch4/plants_winter": {
+"w": 1536,
+"h": 256,
+"scale": 1.0,
+"base": 217
+},
+"ui/collection_frames": {
+"w": 2048,
+"h": 512,
+"scale": 1.0
+},
+"ui/journal_icons": {
+"w": 1024,
+"h": 128,
+"scale": 1.0
+}
+}

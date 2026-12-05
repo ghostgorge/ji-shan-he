@@ -1,0 +1,147 @@
+{
+"ch2/foreground_summer": {
+"w": 3072,
+"h": 768,
+"scale": 1.0
+},
+"ch2/hills_summer": {
+"w": 2048,
+"h": 512,
+"scale": 0.5
+},
+"ch2/hills_summer_far": {
+"w": 2048,
+"h": 512,
+"scale": 0.5
+},
+"ch2/hills_summer_mid": {
+"w": 2048,
+"h": 512,
+"scale": 0.5
+},
+"ch2/hills_summer_near": {
+"w": 2048,
+"h": 512,
+"scale": 0.5
+},
+"ch2/lotus_pond": {
+"w": 2048,
+"h": 1024,
+"scale": 1.0
+},
+"ch2/river_banks": {
+"w": 2048,
+"h": 1536,
+"scale": 1.0
+},
+"ch2/river_folk": {
+"w": 1280,
+"h": 1920,
+"scale": 1.0
+},
+"ch2/river_life": {
+"w": 1536,
+"h": 768,
+"scale": 1.0
+},
+"ch2/summer_trees": {
+"w": 2048,
+"h": 1024,
+"scale": 1.0
+},
+"ch3/farmhouse": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ch3/foreground_autumn": {
+"w": 3072,
+"h": 768,
+"scale": 1.0
+},
+"ch3/harvest_folk": {
+"w": 1280,
+"h": 1920,
+"scale": 1.0
+},
+"ch3/harvest_props": {
+"w": 2048,
+"h": 2048,
+"scale": 1.0
+},
+"ch3/sky_autumn": {
+"w": 2048,
+"h": 512,
+"scale": 0.5
+},
+"ch3/sparrows": {
+"w": 1024,
+"h": 768,
+"scale": 1.0
+},
+"ch3/wheat_clumps": {
+"w": 1024,
+"h": 512,
+"scale": 1.0
+},
+"ch3/wheat_strips": {
+"w": 2048,
+"h": 768,
+"scale": 0.5
+},
+"ch4/harbor_props_winter": {
+"w": 2048,
+"h": 1536,
+"scale": 1.0
+},
+"ch4/market_stalls_winter": {
+"w": 2560,
+"h": 1280,
+"scale": 1.0
+},
+"missing/bell_tower": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"missing/drum_tower": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"missing/memory_ch2b": {
+"w": 2816,
+"h": 1088,
+"scale": 1.0
+},
+"missing/memory_ch3": {
+"w": 2816,
+"h": 1088,
+"scale": 1.0
+},
+"missing/memory_ch4": {
+"w": 2816,
+"h": 1088,
+"scale": 1.0
+},
+"missing/moon_terrace": {
+"w": 1024,
+"h": 512,
+"scale": 0.5
+},
+"missing/pagoda_small": {
+"w": 1024,
+"h": 1536,
+"scale": 1.0
+},
+"missing/painter_studio": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ui/volume_seals_done": {
+"w": 1536,
+"h": 384,
+"scale": 1.0
+}
+}

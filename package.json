@@ -1,0 +1,13 @@
+{
+  "name": "shanhai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "《山河折页》2.5D 手绘立体书探索原型",
+  "scripts": {
+    "assets": "python tools/build_assets.py",
+    "serve": "python -m http.server 5173"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  }
+}

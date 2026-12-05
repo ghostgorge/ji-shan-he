@@ -1,0 +1,597 @@
+{
+ "character": {
+  "down": {
+   "cols": 4,
+   "rows": 4,
+   "cellW": 224,
+   "cellH": 256,
+   "baseline": 248
+  },
+  "downright": {
+   "cols": 4,
+   "rows": 4,
+   "cellW": 224,
+   "cellH": 256,
+   "baseline": 248
+  },
+  "right": {
+   "cols": 4,
+   "rows": 4,
+   "cellW": 224,
+   "cellH": 256,
+   "baseline": 248
+  },
+  "upright": {
+   "cols": 4,
+   "rows": 4,
+   "cellW": 224,
+   "cellH": 256,
+   "baseline": 248
+  },
+  "up": {
+   "cols": 4,
+   "rows": 4,
+   "cellW": 224,
+   "cellH": 256,
+   "baseline": 248
+  },
+  "stairs": {
+   "cols": 4,
+   "rows": 2,
+   "cellW": 224,
+   "cellH": 256,
+   "baseline": 248
+  },
+  "paint": {
+   "cols": 4,
+   "rows": 5,
+   "cellW": 224,
+   "cellH": 256,
+   "baseline": 248
+  },
+  "whistle": {
+   "cols": 4,
+   "rows": 5,
+   "cellW": 224,
+   "cellH": 256,
+   "baseline": 248
+  },
+  "fold": {
+   "cols": 4,
+   "rows": 5,
+   "cellW": 224,
+   "cellH": 256,
+   "baseline": 248
+  },
+  "hum": {
+   "cols": 4,
+   "rows": 5,
+   "cellW": 224,
+   "cellH": 256,
+   "baseline": 248
+  },
+  "gestures": {
+   "cols": 4,
+   "rows": 6,
+   "cellW": 224,
+   "cellH": 256,
+   "baseline": 248
+  }
+ },
+ "props": {
+  "arch_bridge": {
+   "w": 509,
+   "h": 387
+  },
+  "hex_pavilion": {
+   "w": 387,
+   "h": 464
+  },
+  "water_pavilion": {
+   "w": 513,
+   "h": 470
+  },
+  "house": {
+   "w": 509,
+   "h": 433
+  },
+  "corridor": {
+   "w": 507,
+   "h": 449
+  },
+  "tower": {
+   "w": 345,
+   "h": 494
+  },
+  "pine": {
+   "w": 507,
+   "h": 517
+  },
+  "pine_branch": {
+   "w": 483,
+   "h": 338
+  },
+  "pine_branch_blur": {
+   "w": 531,
+   "h": 386
+  },
+  "reeds": {
+   "w": 492,
+   "h": 425
+  },
+  "reeds_blur": {
+   "w": 540,
+   "h": 473
+  },
+  "rock": {
+   "w": 469,
+   "h": 384
+  },
+  "fern": {
+   "w": 468,
+   "h": 349
+  },
+  "fern_blur": {
+   "w": 516,
+   "h": 397
+  },
+  "scholar_rock": {
+   "w": 511,
+   "h": 354
+  },
+  "dirt_ramp": {
+   "w": 521,
+   "h": 400
+  },
+  "stone_stairs": {
+   "w": 508,
+   "h": 395
+  },
+  "wood_dock": {
+   "w": 508,
+   "h": 436
+  },
+  "terrace_path": {
+   "w": 514,
+   "h": 411
+  },
+  "grass_path": {
+   "w": 507,
+   "h": 402
+  },
+  "wet_sand": {
+   "w": 515,
+   "h": 390
+  },
+  "water_glint": {
+   "w": 522,
+   "h": 245
+  },
+  "water_ripple": {
+   "w": 563,
+   "h": 203
+  },
+  "water_swell": {
+   "w": 545,
+   "h": 201
+  },
+  "shore_foam": {
+   "w": 520,
+   "h": 320
+  },
+  "water_waves": {
+   "w": 576,
+   "h": 138
+  },
+  "water_foam": {
+   "w": 524,
+   "h": 157
+  }
+ },
+ "cx": {
+  "red_lantern": {
+   "w": 164,
+   "h": 302
+  },
+  "palace_lantern": {
+   "w": 168,
+   "h": 308
+  },
+  "wind_chime": {
+   "w": 127,
+   "h": 310
+  },
+  "laundry_rack": {
+   "w": 331,
+   "h": 260
+  },
+  "firewood": {
+   "w": 319,
+   "h": 204
+  },
+  "water_jar": {
+   "w": 229,
+   "h": 250
+  },
+  "basket": {
+   "w": 231,
+   "h": 259
+  },
+  "millstone": {
+   "w": 288,
+   "h": 256
+  },
+  "bench": {
+   "w": 310,
+   "h": 191
+  },
+  "stone_lion": {
+   "w": 204,
+   "h": 294
+  },
+  "chimney": {
+   "w": 251,
+   "h": 315
+  },
+  "stone_rail": {
+   "w": 352,
+   "h": 210
+  },
+  "stone_post": {
+   "w": 118,
+   "h": 232
+  },
+  "wood_rail": {
+   "w": 389,
+   "h": 199
+  },
+  "wood_post": {
+   "w": 102,
+   "h": 225
+  },
+  "bamboo_fence": {
+   "w": 393,
+   "h": 219
+  },
+  "bamboo_post": {
+   "w": 132,
+   "h": 246
+  },
+  "white_wall": {
+   "w": 424,
+   "h": 236
+  },
+  "wall_post": {
+   "w": 161,
+   "h": 254
+  },
+  "rubble_wall": {
+   "w": 412,
+   "h": 185
+  },
+  "rubble_post": {
+   "w": 188,
+   "h": 230
+  },
+  "corridor_rail": {
+   "w": 414,
+   "h": 200
+  },
+  "corridor_post": {
+   "w": 122,
+   "h": 236
+  },
+  "boat": {
+   "w": 351,
+   "h": 293
+  },
+  "net": {
+   "w": 390,
+   "h": 269
+  },
+  "mooring_posts": {
+   "w": 305,
+   "h": 330
+  },
+  "stone_table": {
+   "w": 370,
+   "h": 280
+  },
+  "stele": {
+   "w": 258,
+   "h": 390
+  },
+  "stone_lantern": {
+   "w": 241,
+   "h": 397
+  },
+  "tidepool_a": {
+   "w": 283,
+   "h": 209
+  },
+  "tidepool_b": {
+   "w": 290,
+   "h": 188
+  },
+  "scallop": {
+   "w": 248,
+   "h": 204
+  },
+  "snail_shell": {
+   "w": 225,
+   "h": 188
+  },
+  "clam": {
+   "w": 250,
+   "h": 177
+  },
+  "conch": {
+   "w": 251,
+   "h": 225
+  },
+  "starfish": {
+   "w": 251,
+   "h": 234
+  },
+  "driftwood": {
+   "w": 285,
+   "h": 185
+  },
+  "anchor": {
+   "w": 284,
+   "h": 251
+  },
+  "sail_a": {
+   "w": 311,
+   "h": 219
+  },
+  "sail_b": {
+   "w": 310,
+   "h": 208
+  },
+  "willow_a": {
+   "w": 395,
+   "h": 417
+  },
+  "willow_b": {
+   "w": 426,
+   "h": 352
+  },
+  "maple_red": {
+   "w": 448,
+   "h": 408
+  },
+  "maple_orange": {
+   "w": 448,
+   "h": 413
+  },
+  "ginkgo": {
+   "w": 459,
+   "h": 407
+  },
+  "plum": {
+   "w": 450,
+   "h": 419
+  },
+  "grass_a": {
+   "w": 264,
+   "h": 210
+  },
+  "grass_b": {
+   "w": 240,
+   "h": 188
+  },
+  "grass_c": {
+   "w": 225,
+   "h": 191
+  },
+  "grass_d": {
+   "w": 233,
+   "h": 191
+  },
+  "violet": {
+   "w": 232,
+   "h": 195
+  },
+  "flower_white": {
+   "w": 209,
+   "h": 185
+  },
+  "flower_yellow": {
+   "w": 203,
+   "h": 187
+  },
+  "flower_lilac": {
+   "w": 231,
+   "h": 184
+  },
+  "mushroom_a": {
+   "w": 185,
+   "h": 178
+  },
+  "mushroom_b": {
+   "w": 209,
+   "h": 188
+  },
+  "mossstone_a": {
+   "w": 251,
+   "h": 164
+  },
+  "mossstone_b": {
+   "w": 229,
+   "h": 194
+  },
+  "reeds_a": {
+   "w": 234,
+   "h": 193
+  },
+  "reeds_b": {
+   "w": 240,
+   "h": 201
+  },
+  "lilypads": {
+   "w": 238,
+   "h": 153
+  },
+  "lotus_pink": {
+   "w": 240,
+   "h": 207
+  },
+  "lotus_white": {
+   "w": 248,
+   "h": 215
+  },
+  "pebbles_a": {
+   "w": 291,
+   "h": 191
+  },
+  "pebbles_b": {
+   "w": 295,
+   "h": 188
+  },
+  "pebbles_c": {
+   "w": 293,
+   "h": 229
+  },
+  "pebbles_d": {
+   "w": 298,
+   "h": 153
+  },
+  "boulder_a": {
+   "w": 303,
+   "h": 234
+  },
+  "boulder_b": {
+   "w": 308,
+   "h": 203
+  },
+  "boulder_c": {
+   "w": 303,
+   "h": 222
+  },
+  "boulder_d": {
+   "w": 317,
+   "h": 212
+  },
+  "poolrock": {
+   "w": 318,
+   "h": 225
+  },
+  "taihu": {
+   "w": 332,
+   "h": 214
+  },
+  "reef": {
+   "w": 333,
+   "h": 244
+  },
+  "seat_stone": {
+   "w": 293,
+   "h": 225
+  },
+  "stream": {
+   "w": 671,
+   "h": 683
+  },
+  "waterfall": {
+   "w": 719,
+   "h": 672
+  },
+  "trunk_a": {
+   "w": 364,
+   "h": 373
+  },
+  "trunk_b": {
+   "w": 382,
+   "h": 432
+  },
+  "trunk_c": {
+   "w": 412,
+   "h": 377
+  },
+  "canopy_a": {
+   "w": 445,
+   "h": 226
+  },
+  "canopy_b": {
+   "w": 428,
+   "h": 294
+  },
+  "canopy_c": {
+   "w": 444,
+   "h": 240
+  },
+  "fg_pine2": {
+   "w": 468,
+   "h": 423
+  },
+  "fg_reeds2": {
+   "w": 485,
+   "h": 444
+  },
+  "fg_willow": {
+   "w": 441,
+   "h": 434
+  },
+  "fg_bamboo": {
+   "w": 470,
+   "h": 423
+  },
+  "fg_maple": {
+   "w": 474,
+   "h": 412
+  },
+  "fg_grass": {
+   "w": 472,
+   "h": 382
+  },
+  "note_1": {
+   "w": 373,
+   "h": 245
+  },
+  "note_2": {
+   "w": 388,
+   "h": 251
+  },
+  "note_3": {
+   "w": 393,
+   "h": 235
+  },
+  "note_4": {
+   "w": 379,
+   "h": 310
+  },
+  "note_5": {
+   "w": 379,
+   "h": 243
+  },
+  "note_6": {
+   "w": 384,
+   "h": 238
+  },
+  "note_7": {
+   "w": 389,
+   "h": 255
+  },
+  "seal_square": {
+   "w": 379,
+   "h": 377
+  },
+  "seal_round": {
+   "w": 390,
+   "h": 398
+  },
+  "seal_gourd": {
+   "w": 343,
+   "h": 474
+  },
+  "seal_rect": {
+   "w": 476,
+   "h": 278
+  },
+  "seal_oval": {
+   "w": 319,
+   "h": 444
+  }
+ }
+}

@@ -1,0 +1,632 @@
+{
+"ch2/boats": {
+"w": 3072,
+"h": 1024,
+"scale": 1.0
+},
+"ch2/canal_steps": {
+"w": 1024,
+"h": 768,
+"scale": 1.0
+},
+"ch2/covered_bridge": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ch2/covered_bridge_back": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ch2/covered_bridge_front": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ch2/creatures_ch2": {
+"w": 1024,
+"h": 1792,
+"scale": 1.0
+},
+"ch2/dragon_boat": {
+"w": 1536,
+"h": 384,
+"scale": 0.5
+},
+"ch2/dragon_boat_hull": {
+"w": 1536,
+"h": 384,
+"scale": 0.5
+},
+"ch2/dragon_rowers": {
+"w": 1536,
+"h": 1536,
+"scale": 0.5
+},
+"ch2/duanwu_items": {
+"w": 2048,
+"h": 1024,
+"scale": 1.0
+},
+"ch2/dye_house": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ch2/ferry_pavilion": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ch2/house_river_a": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ch2/house_river_b": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ch2/house_river_c": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ch2/interact_ch2": {
+"w": 1536,
+"h": 1536,
+"scale": 1.0
+},
+"ch2/letters": {
+"w": 1792,
+"h": 512,
+"scale": 1.0
+},
+"ch2/memory_ch2": {
+"w": 2816,
+"h": 1088,
+"scale": 1.0
+},
+"ch2/npc_boatwoman": {
+"w": 1280,
+"h": 1600,
+"scale": 1.0
+},
+"ch2/npc_dragon_drummer": {
+"w": 1280,
+"h": 1600,
+"scale": 1.0
+},
+"ch2/npc_dyer": {
+"w": 1280,
+"h": 1600,
+"scale": 1.0
+},
+"ch2/npc_old_painter": {
+"w": 1280,
+"h": 1600,
+"scale": 1.0
+},
+"ch2/npc_silk_girl": {
+"w": 1280,
+"h": 1600,
+"scale": 1.0
+},
+"ch2/npc_storyteller": {
+"w": 1280,
+"h": 1600,
+"scale": 1.0
+},
+"ch2/npc_umbrella_man": {
+"w": 1280,
+"h": 1600,
+"scale": 1.0
+},
+"ch2/props_water_town": {
+"w": 2048,
+"h": 2048,
+"scale": 1.0
+},
+"ch2/silk_house": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ch2/stone_bridge_small": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ch2/stone_bridge_small_back": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ch2/stone_bridge_small_front": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ch2/teahouse": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ch2/tex_bluestone": {
+"w": 1024,
+"h": 1024,
+"scale": 1.0
+},
+"ch2/tex_canal_bank": {
+"w": 2048,
+"h": 512,
+"scale": 1.0
+},
+"ch2/window_lattices": {
+"w": 2048,
+"h": 1024,
+"scale": 1.0
+},
+"ch2/zongzi_game": {
+"w": 2048,
+"h": 512,
+"scale": 1.0
+},
+"ch3/bells": {
+"w": 1536,
+"h": 768,
+"scale": 1.0
+},
+"ch3/cliff_face": {
+"w": 1024,
+"h": 1024,
+"scale": 0.5
+},
+"ch3/cloud_sea": {
+"w": 2048,
+"h": 512,
+"scale": 0.5
+},
+"ch3/cloud_sea_back": {
+"w": 2048,
+"h": 512,
+"scale": 0.5
+},
+"ch3/cloud_sea_front": {
+"w": 2048,
+"h": 512,
+"scale": 0.5
+},
+"ch3/creatures_ch3": {
+"w": 1024,
+"h": 1280,
+"scale": 1.0
+},
+"ch3/fog_sheet": {
+"w": 1024,
+"h": 512,
+"scale": 0.5
+},
+"ch3/geese": {
+"w": 1024,
+"h": 768,
+"scale": 1.0
+},
+"ch3/geese_bridge": {
+"w": 1024,
+"h": 256,
+"scale": 0.5
+},
+"ch3/geese_v": {
+"w": 1024,
+"h": 512,
+"scale": 0.5
+},
+"ch3/goose_feathers": {
+"w": 1536,
+"h": 512,
+"scale": 1.0
+},
+"ch3/horses": {
+"w": 1536,
+"h": 1152,
+"scale": 1.0
+},
+"ch3/interact_ch3": {
+"w": 1536,
+"h": 1536,
+"scale": 1.0
+},
+"ch3/mid_autumn_items": {
+"w": 2048,
+"h": 1024,
+"scale": 1.0
+},
+"ch3/moon": {
+"w": 1024,
+"h": 1024,
+"scale": 1.0
+},
+"ch3/mooncake_game": {
+"w": 2048,
+"h": 512,
+"scale": 1.0
+},
+"ch3/mountains_autumn": {
+"w": 2048,
+"h": 512,
+"scale": 0.5
+},
+"ch3/mountains_autumn_far": {
+"w": 2048,
+"h": 512,
+"scale": 0.5
+},
+"ch3/mountains_autumn_mid": {
+"w": 2048,
+"h": 512,
+"scale": 0.5
+},
+"ch3/mountains_autumn_near": {
+"w": 2048,
+"h": 512,
+"scale": 0.5
+},
+"ch3/npc_caravan_leader": {
+"w": 1280,
+"h": 1600,
+"scale": 1.0
+},
+"ch3/npc_farmer": {
+"w": 1280,
+"h": 1600,
+"scale": 1.0
+},
+"ch3/npc_herbalist": {
+"w": 1280,
+"h": 1600,
+"scale": 1.0
+},
+"ch3/npc_little_monk": {
+"w": 1280,
+"h": 1600,
+"scale": 1.0
+},
+"ch3/npc_postmaster": {
+"w": 1280,
+"h": 1600,
+"scale": 1.0
+},
+"ch3/npc_tea_granny": {
+"w": 1280,
+"h": 1600,
+"scale": 1.0
+},
+"ch3/npc_weaver": {
+"w": 1280,
+"h": 1600,
+"scale": 1.0
+},
+"ch3/plank_road": {
+"w": 1536,
+"h": 768,
+"scale": 1.0
+},
+"ch3/post_station": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ch3/props_mountain": {
+"w": 2048,
+"h": 2048,
+"scale": 1.0
+},
+"ch3/rain_fx": {
+"w": 2048,
+"h": 1024,
+"scale": 1.0
+},
+"ch3/sky_lanterns_fly": {
+"w": 1024,
+"h": 512,
+"scale": 1.0
+},
+"ch3/stable": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ch3/stilt_house": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ch3/teas": {
+"w": 1536,
+"h": 768,
+"scale": 1.0
+},
+"ch3/tea_pavilion": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ch3/tea_rows": {
+"w": 1024,
+"h": 256,
+"scale": 0.5
+},
+"ch3/temple_gate": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ch3/terraces": {
+"w": 1536,
+"h": 768,
+"scale": 0.5
+},
+"ch3/terraces_far": {
+"w": 1536,
+"h": 768,
+"scale": 0.5
+},
+"ch3/terraces_mid": {
+"w": 1536,
+"h": 768,
+"scale": 0.5
+},
+"ch3/terraces_near": {
+"w": 1536,
+"h": 768,
+"scale": 0.5
+},
+"ch3/tex_mountain_path": {
+"w": 1024,
+"h": 1024,
+"scale": 1.0
+},
+"ch4/bridge_back_winter": {
+"w": 1024,
+"h": 384,
+"scale": 0.5
+},
+"ch4/bridge_front_winter": {
+"w": 1024,
+"h": 384,
+"scale": 0.5
+},
+"ch4/dumplings_game": {
+"w": 2048,
+"h": 512,
+"scale": 1.0
+},
+"ch4/family_table": {
+"w": 1024,
+"h": 512,
+"scale": 0.5
+},
+"ch4/fireworks_anim": {
+"w": 2048,
+"h": 512,
+"scale": 1.0
+},
+"ch4/ginkgo_winter": {
+"w": 459,
+"h": 407,
+"scale": 1.0
+},
+"ch4/hex_pavilion_winter": {
+"w": 387,
+"h": 464,
+"scale": 1.0
+},
+"ch4/house_b_winter": {
+"w": 509,
+"h": 433,
+"scale": 1.0
+},
+"ch4/house_winter": {
+"w": 509,
+"h": 433,
+"scale": 1.0
+},
+"ch4/maple_winter": {
+"w": 448,
+"h": 408,
+"scale": 1.0
+},
+"ch4/mossstone_winter": {
+"w": 251,
+"h": 164,
+"scale": 1.0
+},
+"ch4/new_year_items": {
+"w": 2048,
+"h": 2048,
+"scale": 1.0
+},
+"ch4/nine_nine_chart": {
+"w": 1024,
+"h": 1024,
+"scale": 0.5
+},
+"ch4/nine_nine_petal": {
+"w": 256,
+"h": 256,
+"scale": 1.0
+},
+"ch4/npc_father_winter": {
+"w": 1280,
+"h": 960,
+"scale": 1.0
+},
+"ch4/npc_granny_winter": {
+"w": 1280,
+"h": 960,
+"scale": 1.0
+},
+"ch4/npc_messenger_winter": {
+"w": 1280,
+"h": 960,
+"scale": 1.0
+},
+"ch4/npc_painter_winter": {
+"w": 1280,
+"h": 960,
+"scale": 1.0
+},
+"ch4/npc_scholar_winter": {
+"w": 1280,
+"h": 960,
+"scale": 1.0
+},
+"ch4/npc_woodcutter_winter": {
+"w": 1280,
+"h": 960,
+"scale": 1.0
+},
+"ch4/npc_zither_winter": {
+"w": 1280,
+"h": 960,
+"scale": 1.0
+},
+"ch4/opera_stage_winter": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ch4/pine_winter": {
+"w": 507,
+"h": 517,
+"scale": 1.0
+},
+"ch4/plum_winter": {
+"w": 450,
+"h": 419,
+"scale": 1.0
+},
+"ch4/reunion": {
+"w": 1280,
+"h": 1280,
+"scale": 1.0
+},
+"ch4/rock_winter": {
+"w": 469,
+"h": 384,
+"scale": 1.0
+},
+"ch4/snow_drifts": {
+"w": 2048,
+"h": 1024,
+"scale": 1.0
+},
+"ch4/taihu_winter": {
+"w": 332,
+"h": 214,
+"scale": 1.0
+},
+"ch4/tavern_winter": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ch4/temple_mazu_winter": {
+"w": 1024,
+"h": 768,
+"scale": 0.5
+},
+"ch4/tex_ice": {
+"w": 1024,
+"h": 1024,
+"scale": 1.0
+},
+"ch4/tex_snow": {
+"w": 1024,
+"h": 1024,
+"scale": 1.0
+},
+"ch4/tex_snow_path": {
+"w": 1024,
+"h": 1024,
+"scale": 1.0
+},
+"ch4/tower_winter": {
+"w": 345,
+"h": 494,
+"scale": 1.0
+},
+"ch4/water_pavilion_winter": {
+"w": 513,
+"h": 470,
+"scale": 1.0
+},
+"ch4/white_wall_winter": {
+"w": 424,
+"h": 236,
+"scale": 1.0
+},
+"ch4/willow_winter": {
+"w": 395,
+"h": 417,
+"scale": 1.0
+},
+"ch4/winter_fx": {
+"w": 2048,
+"h": 1536,
+"scale": 1.0
+},
+"common/daughter_now": {
+"w": 1280,
+"h": 1920,
+"scale": 1.0
+},
+"common/daughter_now_faded": {
+"w": 1280,
+"h": 640,
+"scale": 1.0
+},
+"common/paper_lamp": {
+"w": 1024,
+"h": 512,
+"scale": 1.0
+},
+"common/traveler_row": {
+"w": 1280,
+"h": 1280,
+"scale": 1.0
+},
+"common/traveler_umbrella": {
+"w": 1280,
+"h": 640,
+"scale": 1.0
+},
+"common/traveler_winter": {
+"w": 1280,
+"h": 1280,
+"scale": 1.0
+},
+"ui/bookshelf": {
+"w": 1024,
+"h": 576,
+"scale": 0.5
+},
+"ui/chapter_seals": {
+"w": 1536,
+"h": 384,
+"scale": 1.0
+},
+"ui/route_scrolls": {
+"w": 2048,
+"h": 512,
+"scale": 0.5
+},
+"ui/volume_covers": {
+"w": 4096,
+"h": 1365,
+"scale": 1.0
+}
+}
