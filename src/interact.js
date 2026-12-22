@@ -30,7 +30,7 @@ export class Sprite {
     this.card = new Card({
       map, aspect: o.aspect ?? 1, height: o.height, x: o.x, y: o.y - (o.ground ?? 0) * o.height, z: o.z,
       edge: o.edge ?? false, shadow: o.shadow ?? false, castShadow: false, shadowTex: o.shadowTex,
-      popAt: o.popAt ?? -Infinity, flip: o.flip ?? false, shadowScale: o.shadowScale ?? 0.45, fog: o.fog, emissive: o.emissive,
+      popAt: o.popAt ?? -Infinity, flip: o.flip ?? false, shadowScale: o.shadowScale ?? 0.45, fog: o.fog, emissive: o.emissive, keep: o.keep,
     });
     if (o.renderOrder) this.card.mesh.renderOrder = o.renderOrder;
     scene.add(this.card.group);
@@ -198,9 +198,9 @@ export class Interactions {
     // 颜料
     for (const p of PIGMENTS) {
       const s = this.spot(p.x, p.side, 0.9);
-      const src = new Sprite(S, t2('items/pigments.png'), { cols: 4, rows: 3, height: 0.9, x: s.x, y: s.y, z: s.z, shadow: true, shadowTex: this.shadowTex, edge: true });
+      const src = new Sprite(S, t2('items/pigments.png'), { cols: 4, rows: 3, height: 0.9, x: s.x, y: s.y, z: s.z, shadow: true, shadowTex: this.shadowTex, edge: true, keep: true });
       src.setFrame(p.src[0], p.src[1]);
-      const blob = new Sprite(S, t2('items/pigments.png'), { cols: 4, rows: 3, height: 0.55, x: s.x, y: s.y + 1.05, z: s.z + 0.05 });
+      const blob = new Sprite(S, t2('items/pigments.png'), { cols: 4, rows: 3, height: 0.55, x: s.x, y: s.y + 1.05, z: s.z + 0.05, keep: true });
       blob.setFrame(p.blob[0], p.blob[1]);
       this.items.push({ kind: 'pigment', data: p, x: s.x, z: s.z, y: s.y, src, blob, r: 2.5, label: '采色', done: false });
     }
@@ -417,11 +417,11 @@ export class Interactions {
     it.done = true;
     switch (it.kind) {
       case 'pigment': it.blob.group.visible = false; break;
-      case 'paint': it.spr.setFrame(it.col + 1, it.row); break;
-      case 'sound': it.spr.setFrame(it.col + 1, it.row); break;
+      case 'paint': it.spr.setFrame(it.col + 1, it.row); it.spr.card.setKeep(); break;
+      case 'sound': it.spr.setFrame(it.col + 1, it.row); it.spr.card.setKeep(); break;
       case 'npc': it.anim.row = 1; it.spr.setFrame(0, 1); break;
       case 'shadow':
-        for (const p of it.data.panels) { p.spr.setFrame(p.sh.col + 1, p.sh.row); p.spr.card.mat.uniforms.uEmissive.value = 0.9; }
+        for (const p of it.data.panels) { p.spr.setFrame(p.sh.col + 1, p.sh.row); p.spr.card.mat.uniforms.uEmissive.value = 0.9; p.spr.card.setKeep(); }
         break;
       case 'fold': {
         it.flat.visible = false;
@@ -591,7 +591,7 @@ export class Interactions {
   }
 
   spawnFx(sheet, { x, y, z, row = 0, cols = 4, rows = 1, frames = 4, dur = 0.9, height = 1.6, rise = 0, vx = 0, fps, fadeIn, opacity, ground = 0 }) {
-    const spr = new Sprite(this.scene, t2(sheet), { cols, rows, height, x, y, z, renderOrder: 3, ground });
+    const spr = new Sprite(this.scene, t2(sheet), { cols, rows, height, x, y, z, renderOrder: 3, ground, keep: true });
     this.fx.push({ spr, row, frames, dur, t: 0, rise, vx, fps, fadeIn, opacity });
   }
 
@@ -634,7 +634,7 @@ export class Interactions {
       P.playAction('paint', {
         face: it, dur: 0.6, onHit: () => {
           it.done = true;
-          it.spr.setFrame(it.col + 1, it.row);
+          this.doneVisual(it);
           st.sounds.add(it.data.kind);
           if (it.data.kind === 'chime') this.unlockLore('fengling', true);
           this.spawnFx('fx/music_notes.png', { x: it.x, y: it.y + 1.2, z: it.z + 0.2, height: 1.4, rise: 0.6, dur: 1.4 });

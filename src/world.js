@@ -1,5 +1,6 @@
 // 世界几何：地形（路面以贴图混合画在地形上）、台阶、桥、栈道、亭台平台、水面。
 import * as THREE from 'three';
+import { wireInk } from './ink.js';
 import {
   SEGMENTS, PLAZAS, PADS, STAIR_TYPES, segHeight, stairCount, terrainHeight, fbm, nearestPath,
   CREEK, FALLS_POOL, creekLevel, poolLevel, WATER_Y, creekMask, poolMask,
@@ -117,6 +118,7 @@ export function buildTerrain(scene, textures) {
 
   const mat = new THREE.MeshLambertMaterial({ color: 0xffffff });
   mat.onBeforeCompile = (sh) => {
+    wireInk(sh);
     Object.assign(sh.uniforms, {
       tGrass: { value: textures.moss }, tGravel: { value: textures.gravel }, tStone: { value: textures.stone },
       tDirt: { value: textures.dirt }, tNoise: { value: textures.paper },

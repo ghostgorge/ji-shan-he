@@ -176,6 +176,7 @@ export async function build(ctx) {
     },
   });
   K.syncs.push(() => { lampItem.done = K.has('flame'); });
+  K.colorFrom('spot', -8.4, 0.9, -1.0, () => K.has('flame')); // 借到灯火，脚边先有一圈颜色
   K.hooks.push(() => { if (!K.has('flame')) { lampItem.x = lamp.x; lampItem.z = lamp.z + 0.8; } });
 
   // ---------------------------------------------------------------- 画中人
@@ -295,7 +296,8 @@ export async function build(ctx) {
     const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.62, 5), poleMat);
     arm.rotation.z = Math.PI / 2; arm.position.set(x + 0.28, y0 + 2.22, z - 0.06); scene.add(arm);
     const lan = K.card(LAN[i % 2], x + 0.54, z, 0.8, { y: y0 + 1.42, ground: 0, shadow: false, castShadow: false, popAt: -Infinity, tint: 0x8c8780 });
-    const light = () => { lan.mat.uniforms.uTint.value.set(0xffffff); lan.mat.uniforms.uEmissive.value = 0.85; };
+    const light = () => { lan.mat.uniforms.uTint.value.set(0xffffff); lan.mat.uniforms.uEmissive.value = 0.85; lan.setKeep(); };
+    K.colorFrom('spot', x + 0.54, y0, z, () => st.lattices.has(i), { R: 3.2 });
     const it = K.item({
       x: x + 0.3, z: z + 0.5, y: y0, r: 2.0, promptY: 2.5, label: '点亮灯笼',
       use: () => {
@@ -389,6 +391,7 @@ export async function build(ctx) {
 
   // ---------------------------------------------------------------- 终章：龙舟竞渡
   const race = { on: false };
+  K.colorFrom('whole', rp.x, rp.y, rp.z, () => race.on || st.flags.has('v2done')); // 龙舟起航，整卷复色
   const startRace = () => {
     if (race.on || st.flags.has('v2done')) return;
     race.on = true;
@@ -461,6 +464,7 @@ export async function build(ctx) {
       next: 3,
     },
     update: (dt) => K.update(dt),
+    ink: K.ink,
     restore: () => K.restore(),
     kit: K,
   };

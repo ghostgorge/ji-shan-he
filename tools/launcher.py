@@ -5,6 +5,7 @@
 """
 import http.server
 import os
+import shutil
 import socket
 import subprocess
 import sys
@@ -23,6 +24,10 @@ def base_dir():
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a):  # 不输出日志
         pass
+
+    def end_headers(self):  # 每次都核对文件有没有变，换新版本后不会还在用旧代码
+        self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
 
 
 class Server(http.server.ThreadingHTTPServer):
@@ -65,7 +70,10 @@ def main():
             time.sleep(3600)
     profile = os.path.join(os.environ.get("LOCALAPPDATA", base_dir()), APP, "profile")
     os.makedirs(profile, exist_ok=True)
-    args = [browser, f"--app={url}", f"--user-data-dir={profile}", "--window-size=1440,860", "--no-first-run",
+    # v1.0 留下的网页缓存里是旧代码：换一个缓存位置，旧的删掉（存档在别处，不受影响）
+    shutil.rmtree(os.path.join(profile, "Default", "Cache"), ignore_errors=True)
+    args = [browser, f"--app={url}", f"--user-data-dir={profile}", f"--disk-cache-dir={os.path.join(profile, 'cache')}",
+            "--window-size=1440,860", "--no-first-run",
             "--no-default-browser-check", "--autoplay-policy=no-user-gesture-required", "--disable-features=Translate"]
     proc = subprocess.Popen(args)
     proc.wait()  # 游戏窗口关掉，程序结束

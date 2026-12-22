@@ -349,6 +349,7 @@ export async function build(ctx) {
       if (ok) { K.give('mooncake', '一盘月饼'); inter.unlockLore('yuebing', true); inter.unlockLore('tuerye'); }
     },
   });
+  K.colorFrom('whole', mn.x, mn.y, mn.z, () => st.flags.has('v3done')); // 放起孔明灯，整卷复色
   const finale = async (quiet) => {
     st.flags.add('v3done'); st.helped.add('moon');
     lantern.setFrame(1, 2);
@@ -448,6 +449,7 @@ export async function build(ctx) {
       next: 4,
     },
     update: (dt) => K.update(dt),
+    ink: K.ink,
     restore: () => K.restore(),
     kit: K,
   };

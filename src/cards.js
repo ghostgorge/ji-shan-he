@@ -95,6 +95,7 @@ export function makeCardMaterial(map, opts = {}) {
       uUvRect: { value: new THREE.Vector4(0, 0, 1, 1) },
       uFlip: { value: 0 },
       uEmissive: { value: opts.emissive ?? 0 },
+      uInkKeep: { value: opts.keep || opts.emissive > 0.5 ? 1 : 0 }, // 1 = 不随书页褪色（旅人、灯火、特效，见 ink.js）
       uDye: { value: new THREE.Color(1, 1, 1) },
       uDyeOn: { value: 0 },
       uLight: cardUniforms.uLight,
@@ -149,7 +150,7 @@ export class Card {
     this.pivot = new THREE.Group(); // 翻起动画的转轴（底边）
     this.group.add(this.pivot);
 
-    this.mat = makeCardMaterial(o.map, { sway: o.sway ?? 0, freq: o.freq ?? 1, height: h, tint: o.tint, fog: o.fog, emissive: o.emissive });
+    this.mat = makeCardMaterial(o.map, { sway: o.sway ?? 0, freq: o.freq ?? 1, height: h, tint: o.tint, fog: o.fog, emissive: o.emissive, keep: o.keep });
     if (o.flip) this.mat.uniforms.uFlip.value = 1;
     this.mesh = new THREE.Mesh(basePlane(), this.mat);
     this.mesh.scale.set(w, h, 1);
@@ -205,6 +206,9 @@ export class Card {
   setFrame(col, row, cols, rows) {
     this.setUv(col / cols, 1 - (row + 1) / rows, 1 / cols, 1 / rows);
   }
+
+  // 不随书页褪色
+  setKeep(on = true) { this.mat.uniforms.uInkKeep.value = on ? 1 : 0; }
 
   setOpacity(a) {
     this.mat.uniforms.uOpacity.value = a;

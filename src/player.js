@@ -57,7 +57,7 @@ export class Player {
     this.lantern = false;
 
     const h = CHAR_HEIGHT * CELL.h / CELL.charH, w = h * CELL.w / CELL.h;
-    this.mat = makeCardMaterial(this.sheets.downright.tex, { height: h });
+    this.mat = makeCardMaterial(this.sheets.downright.tex, { height: h, keep: true });
     const geo = new THREE.PlaneGeometry(w, h);
     geo.translate(0, h / 2 - (CELL.h - CELL.base) / CELL.h * h, 0);
     this.mesh = new THREE.Mesh(geo, this.mat);

@@ -13,6 +13,7 @@ import { Festival } from './festival.js';
 import { Post } from './post.js';
 import { Weather, WEATHERS } from './weather.js';
 import { buildWaterFx } from './waterfx.js';
+import { installInk, Ink, volumeOneSources } from './ink.js';
 import { NODES, PLAZAS, zoneAt, waterProximity, fbm, nearestPath, nearestMain, walkInfo, LEVEL } from './route.js';
 import { VOL, GEO, WINTER, VOLUMES, openVolume, SAVE_KEY, AUTOSTART, readShelf, writeShelf, isUnlocked, markDone, cleared, volumeDone, volumeProgress } from './vol.js';
 // 还没读到的卷：回到能读的最后一卷（调试时地址加 &dev=1 可以跳过）
@@ -56,6 +57,9 @@ sun.shadow.normalBias = 0.12;
 sun.shadow.radius = 4;
 scene.add(sun, sun.target);
 const post = new Post(renderer, scene, camera);
+// 整页复色：每卷从一页淡墨开始，补好一个人，颜色从他脚下漫开（必须赶在第一次渲染之前装上）
+installInk();
+const ink = new Ink(camera, VOL);
 
 // ---------------------------------------------------------------- 资源与世界
 const textures = {
@@ -232,6 +236,7 @@ function loadSave(s) {
   if (VOL === 1) inter.restoreFrom(state);
   festival?.restore();
   volume?.restore?.(state);
+  ink.sync(true);
   if (state.dye !== 'ochre') player.setDye(DYES.find((d) => d.id === state.dye)?.color);
   if (s.pos) {
     const w = walkInfo(s.pos[0], s.pos[1]);
@@ -325,6 +330,7 @@ volume = VOL === 1 ? null : await (await import(`./volumes/v${VOL}.js`)).build({
   scene, scenery, inter, ui, state, audio, player, shadowTex, weather, meta, textures, festival, camera, depthLayer,
 });
 if (volume) ui.vol = volume.ui;
+ink.sources = volume ? volume.ink : volumeOneSources(inter.items);
 if (volume?.title) ui.buildTitle();
 setInterval(writeSave, 5000);
 weather.set(ui.settings.weather, true);
@@ -518,6 +524,8 @@ function frame() {
   const dt = Math.min(clock.getDelta(), 1 / 20);
   if (game.paused || game.modal || game.photo) {
     if (game.photo) { cardUniforms.uTime.value += dt; weather.update(dt, game.t += dt, player, scene); }
+    // 对话、往事盖在画面上时，颜色照样往外漫（菜单里才停）
+    if (!game.paused && !game.photo) ink.update(dt, player);
     updateSky();
     post.render();
   } else tick(dt);
@@ -589,6 +597,7 @@ function tick(dt) {
   festival?.update(dt);
   volume?.update(dt);
   if (VOL === 1) creatures.update(dt, player, weather);
+  ink.update(dt, player, game.opening < OPEN_DUR + 1 ? 200 : 30);
   updatePrints(dt);
 
   const zone = zoneAt(player.x);
@@ -639,5 +648,5 @@ game.ready = true;
 $('#title').classList.add('ready');
 // 从书架翻开另一卷：直接进入（有存档就接着走）
 if (AUTOSTART) { const s = readSave(); ui.hooks.onStart(!!s); }
-window.__game = { game, player, scenery, camera, keys, scene, renderer, inter, state, ui, weather, post, festival, audio, volume };
+window.__game = { game, player, scenery, camera, keys, scene, renderer, inter, state, ui, weather, post, festival, audio, volume, ink };
 frame();

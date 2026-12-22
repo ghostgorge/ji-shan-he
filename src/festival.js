@@ -120,7 +120,7 @@ export class Festival {
   // 帧动画特效（漂起、渐隐）
   puff(name, col, row, x, y, z, { height = 1, dur = 2, rise = 0.5, vx = 0, fall = 0, spin = 0, opacity = 1, fadeIn = 0.15 } = {}) {
     const [cols, rows, cw, ch] = ATLAS[name];
-    const spr = new Sprite(this.scene, t3(name), { cols, rows, aspect: cw / ch, height, x, y, z, renderOrder: 3 });
+    const spr = new Sprite(this.scene, t3(name), { cols, rows, aspect: cw / ch, height, x, y, z, renderOrder: 3, keep: true });
     spr.setFrame(col, row);
     this.fx.push({ spr, t: 0, dur, rise, vx, fall, spin, opacity, fadeIn, vy: rise });
     return spr;

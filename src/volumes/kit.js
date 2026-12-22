@@ -30,6 +30,7 @@ export class Kit {
     this.fx = [];
     this.npcs = [];
     this.hooks = [];
+    this.ink = [];   // 会把颜色还给书页的地方（见 ink.js）
     this.syncs = []; // 读档后重新同步画面（画中人颜色、点染、拾物、通路）
     this.t = 0;
     this.st = ctx.state;
@@ -53,7 +54,7 @@ export class Kit {
     const card = new Card({
       map: this.tex(rel), aspect: m.w / m.h, height, x, y: y0 - ground * height, z, edge: o.edge ?? true,
       shadow: o.shadow ?? true, shadowTex: this.shadowTex, castShadow: o.castShadow ?? true, popAt: o.popAt ?? x - 10,
-      flip: o.flip ?? false, shadowScale: o.shadowScale ?? 0.9, emissive: o.emissive, tint: o.tint, fog: o.fog,
+      flip: o.flip ?? false, shadowScale: o.shadowScale ?? 0.9, emissive: o.emissive, tint: o.tint, fog: o.fog, keep: o.keep,
     });
     card.occluder = !!o.occluder;
     this.scene.add(card.group);
@@ -83,7 +84,7 @@ export class Kit {
     const spr = new Sprite(this.scene, this.tex(rel), {
       cols, rows, aspect: cw / ch, height, x, y: o.y ?? terrainHeight(x, z), z, ground: (ch - base) / ch,
       shadow: o.shadow ?? true, shadowTex: this.shadowTex, edge: o.edge ?? true, shadowScale: o.shadowScale ?? 0.5,
-      popAt: o.popAt ?? x - 8, flip: o.flip ?? false, emissive: o.emissive, fog: o.fog, renderOrder: o.renderOrder,
+      popAt: o.popAt ?? x - 8, flip: o.flip ?? false, emissive: o.emissive, fog: o.fog, renderOrder: o.renderOrder, keep: o.keep,
     });
     spr.setFrame(col, row);
     spr.card.occluder = !!o.occluder;
@@ -114,11 +115,14 @@ export class Kit {
 
   puff(rel, g, col, row, x, y, z, { height = 1, dur = 2, rise = 0.5, vx = 0, spin = 0, opacity = 1, fadeIn = 0.15, emissive } = {}) {
     const [cols, rows, cw, ch] = g;
-    const spr = new Sprite(this.scene, this.tex(rel), { cols, rows, aspect: cw / ch, height, x, y, z, renderOrder: 3, emissive });
+    const spr = new Sprite(this.scene, this.tex(rel), { cols, rows, aspect: cw / ch, height, x, y, z, renderOrder: 3, emissive, keep: true });
     spr.setFrame(col, row);
     this.fx.push({ spr, t: 0, dur, vy: rise, rise, vx, spin, opacity, fadeIn });
     return spr;
   }
+
+  // 登记一处色源：on() 为真时，颜色从这里漫开。kind：'spot' 一小圈 / 'person' 画中人 / 'whole' 整卷
+  colorFrom(kind, x, y, z, on, o = {}) { this.ink.push({ kind, x, y, z, on, ...o }); }
 
   has(id) { return this.st.items.has(id); }
   give(id, msg) {
@@ -138,6 +142,7 @@ export class Kit {
     (this.scenery.followers ??= []).push(() => ({ x: def.x, y, z: def.z })); // 挡住画中人的树也淡出
     a.row = this.st.helped.has(def.id) ? 1 : 0;
     this.npcs.push(n);
+    this.colorFrom('person', def.x, y, def.z, () => n.coloring || this.st.helped.has(def.id), { id: def.id });
     this.syncs.push(() => { a.row = this.st.helped.has(def.id) ? 1 : 0; if (this.st.helped.has(def.id)) def.after?.(true); });
     this.item({
       x: def.x, z: def.z + 0.6, y, r: def.r ?? 2.8, promptY: 2.9,
@@ -163,6 +168,7 @@ export class Kit {
 
   async restoreNpc(n) {
     const { def, a } = n, st = this.st;
+    n.coloring = true;
     this.inter.spawnFx('fx/paint_bloom.png', { x: def.x, y: n.y + 0.8, z: def.z + 0.3, row: def.bloom ?? 3, rows: 6, height: 2.6, dur: 1.1 });
     this.audio.restore();
     await this.play(a, 2, 1.6);
@@ -185,8 +191,9 @@ export class Kit {
   pickup(def) {
     const y = def.y ?? terrainHeight(def.x, def.z);
     let spr = null;
-    if (def.sprite) { const [rel, g, c, r, h] = def.sprite; spr = this.cell(rel, g, c, r, def.x, def.z, h, { y: y + (def.lift ?? 0), shadow: def.shadow ?? true, popAt: -Infinity }); }
-    const blob = def.blob ? new Sprite(this.scene, this.tex('assets/build/b2/items/pigments.png'), { cols: 4, rows: 3, height: 0.5, x: def.x, y: y + 1.2, z: def.z + 0.05 }) : null;
+    if (def.sprite) { const [rel, g, c, r, h] = def.sprite; spr = this.cell(rel, g, c, r, def.x, def.z, h, { y: y + (def.lift ?? 0), shadow: def.shadow ?? true, popAt: -Infinity, keep: !def.sound }); }
+    if (!def.sound) this.colorFrom('spot', def.x, y, def.z, () => this.has(def.id));
+    const blob = def.blob ? new Sprite(this.scene, this.tex('assets/build/b2/items/pigments.png'), { cols: 4, rows: 3, height: 0.5, x: def.x, y: y + 1.2, z: def.z + 0.05, keep: true }) : null;
     blob?.setFrame(def.blob[0], def.blob[1]);
     const it = this.item({
       x: def.x, z: def.z + (def.dz ?? 0.4), y, r: def.r ?? 2.4, promptY: def.promptY ?? 1.8, label: def.label,
@@ -220,7 +227,7 @@ export class Kit {
     const id = `p:${def.id}`;
     const spr = this.cell(rel, g, def.col, def.row, def.x, def.z, def.h, { y, shadow: def.shadow ?? false, popAt: -Infinity, emissive: def.emissive });
     const done = () => this.st.paintedIds.has(id);
-    this.syncs.push(() => spr.setFrame(def.col + (done() ? 1 : 0), def.row));
+    this.syncs.push(() => { spr.setFrame(def.col + (done() ? 1 : 0), def.row); spr.card.setKeep(done()); });
     this.item({
       x: def.x, z: def.z + (def.dz ?? 0.6), y, r: def.r ?? 2.4, promptY: def.promptY ?? 1.6,
       label: () => (done() ? '端详' : this.anyColor() ? '点染' : '端详'),
@@ -233,6 +240,7 @@ export class Kit {
             this.st.paintedIds.add(id);
             this.st.painted += 1;
             spr.setFrame(def.col + 1, def.row);
+            spr.card.setKeep();
             this.inter.spawnFx('fx/paint_bloom.png', { x: def.x, y: y + def.h * 0.5, z: def.z + 0.2, row: def.bloom ?? 1, rows: 6, height: 1.6 });
             this.audio.chime(1);
             (def.lore ?? []).forEach((l, k) => setTimeout(() => this.inter.unlockLore(l, k === 0), k * 400));

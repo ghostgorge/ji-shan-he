@@ -59,6 +59,8 @@ export async function build(ctx) {
     const a = K.actor(`ch4/npc_${id}`, G.npc3, 0, pos.x, pos.z, NPC_H, { y: pos.y, block: 0.45, popAt: -Infinity });
     (ctx.scenery.followers ??= []).push(() => pos);
     npcs[id] = a;
+    a.spr.card.setKeep(); // 这一卷是真的：人都有颜色，褪色的只是冬天
+    K.colorFrom('person', pos.x, pos.y, pos.z, () => st.helped.has(id));
     K.item({
       x: pos.x, z: pos.z + 0.6, y: pos.y, r: 2.8, promptY: 2.9,
       label: () => (st.helped.has(id) ? '再说说话' : '打个招呼'),
@@ -88,6 +90,9 @@ export async function build(ctx) {
   // ---------------------------------------------------------------- 女儿：跟在你身后，一起走
   const D = K.actor('common/daughter_now', G.char, 2, P.x - 1.5, P.z - 0.5, NPC_H, { block: undefined, fps: 6, pingpong: false, popAt: -Infinity, shadowScale: 0.4 });
   const dg = { x: P.x - 1.5, z: P.z - 0.4, y: P.y, vx: 0, vz: 0, hidden: false };
+  D.spr.card.setKeep();
+  // 手里那盏灯照到哪里，哪里就有颜色
+  K.colorFrom('spot', P.x, P.y, P.z, () => true, { R: 3.4, follow: () => P });
   const trail = [];
   const comp = () => (dg.hidden ? null : { x: dg.x, y: dg.y, z: dg.z });
   (ctx.scenery.followers ??= []).push(comp);
@@ -261,6 +266,8 @@ export async function build(ctx) {
   const father = K.actor('ch4/npc_father_winter', G.npc3, 0, fpos.x, fpos.z, NPC_H, { y: fpos.y, block: 0.7, popAt: -Infinity });
   const reunion = K.actor('ch4/reunion', G.reunion, 0, fpos.x - 0.3, fpos.z + 0.1, NPC_H, { y: fpos.y, popAt: -Infinity, fps: 2 });
   reunion.spr.group.visible = false;
+  father.spr.card.setKeep(); reunion.spr.card.setKeep();
+  K.colorFrom('whole', fpos.x, fpos.y, fpos.z, () => reunion.spr.group.visible); // 团圆，整本书复色
   const fireworks = async () => {
     for (let k = 0; k < 14; k++) {
       setTimeout(() => {
@@ -376,6 +383,7 @@ export async function build(ctx) {
       next: null,
     },
     update: (dt) => K.update(dt),
+    ink: K.ink,
     restore: () => K.restore(),
     kit: K,
   };

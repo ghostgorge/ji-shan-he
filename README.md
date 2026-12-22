@@ -8,7 +8,7 @@
 
 ## 开始玩
 
-- **Windows 版**：到 [Releases](https://github.com/ghostgorge/ji-shan-he/releases/latest) 下载 `JiShanHe-v1.0-windows.zip`，解压后双击 `寄山河.exe`。需要电脑上有 Edge 或 Chrome。
+- **Windows 版**：到 [Releases](https://github.com/ghostgorge/ji-shan-he/releases/latest) 下载 `JiShanHe-v1.1-windows.zip`，解压后双击 `寄山河.exe`。需要电脑上有 Edge 或 Chrome。
 - **在线玩**：<https://ghostgorge.github.io/ji-shan-he/>（素材较大，第一次打开要等一会儿，建议用电脑）
 - **看故事**：[图文故事网页](https://ghostgorge.github.io/ji-shan-he/%E6%95%85%E4%BA%8B/)，或直接读 [寄山河.md](故事/寄山河.md)
 
